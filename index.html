@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D,Concertic - Tiket Konser</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background-color: #fdf6f0;
+        color: #333;
+    }
+    header {
+        background: linear-gradient(90deg, #4b6cb7, #182848);
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+    h1 {
+        margin: 0;
+        font-size: 2em;
+    }
+    .slider {
+        display: flex;
+        overflow: hidden;
+        width: 100%;
+        height: 300px;
+        position: relative;
+    }
+    .slide {
+        min-width: 100%;
+        transition: transform 0.5s ease;
+    }
+    .slide img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+    }
+    .products {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        padding: 20px;
+    }
+    .product {
+        background: white;
+        border-radius: 10px;
+        padding: 15px;
+        text-align: center;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .product img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+    button {
+        background-color: #f78fb3;
+        border: none;
+        color: white;
+        padding: 10px;
+        margin-top: 10px;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+    button:hover {
+        background-color: #e66799;
+    }
+    footer {
+        background-color: #182848;
+        color: white;
+        text-align: center;
+        padding: 20px;
+        margin-top: 20px;
+    }
+    input, textarea {
+        width: 100%;
+        padding: 8px;
+        margin: 5px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>D,Concertic</h1>
+    <p>Tempat Beli Tiket Konser Terbaik</p>
+</header>
+
+<!-- SLIDER -->
+<div class="slider" id="slider">
+    <div class="slide"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f6/Taylor_Swift_The_Eras_Tour_%2853109376836%29.jpg" alt="Taylor Swift"></div>
+    <div class="slide"><img src="https://upload.wikimedia.org/wikipedia/commons/5/5c/BTS_Love_Yourself_Speak_Yourself_LA_Day_1_190504.jpg" alt="BTS"></div>
+    <div class="slide"><img src="https://i.scdn.co/image/ab6761610000e5eb4f7b0a78b4ef2e9a0c6e5c53" alt="NCT Dream"></div>
+    <div class="slide"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Blackpink%2C_Korea_Music_Festival%2C_5_October_2018_03.jpg" alt="Blackpink"></div>
+    <div class="slide"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b0/Bruno_Mars%2C_Las_Vegas_2010.jpg" alt="Bruno Mars"></div>
+</div>
+
+<!-- PRODUK -->
+<section class="products">
+    <div class="product">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/f/f6/Taylor_Swift_The_Eras_Tour_%2853109376836%29.jpg" alt="Taylor Swift">
+        <h3>Taylor Swift Eras Tour</h3>
+        <p>Rp 5.000.000</p>
+        <button>Tambah ke Keranjang</button>
+    </div>
+    <div class="product">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5c/BTS_Love_Yourself_Speak_Yourself_LA_Day_1_190504.jpg" alt="BTS">
+        <h3>BTS World Tour</h3>
+        <p>Rp 4.500.000</p>
+        <button>Tambah ke Keranjang</button>
+    </div>
+</section>
+
+<!-- FORM KRITIK & SARAN -->
+<section style="padding:20px;">
+    <h2>Kritik & Saran</h2>
+    <form>
+        <input type="text" placeholder="Nama Anda" required>
+        <textarea placeholder="Masukkan kritik atau saran..." required></textarea>
+        <button type="submit">Kirim</button>
+    </form>
+</section>
+
+<!-- TESTIMONI -->
+<section style="padding:20px;">
+    <h2>Testimoni Pelanggan</h2>
+    <div id="testimoni-list">
+        <p><strong>Andi:</strong> Tiket cepat sampai, terpercaya!</p>
+    </div>
+    <h3>Tambah Testimoni</h3>
+    <form id="testimoni-form">
+        <input type="text" id="nama" placeholder="Nama" required>
+        <textarea id="pesan" placeholder="Pesan" required></textarea>
+        <button type="submit">Tambah</button>
+    </form>
+</section>
+
+<footer>
+    <p>Alamat: Jl. MarkLEE disini</p>
+    <p>IG: @d,concertic. | TikTok: @d,concertic. | Email: d,concertic@gmail.com</p>
+</footer>
+
+<script>
+    // Slider
+    let index = 0;
+    const slides = document.querySelectorAll('.slide');
+    setInterval(() => {
+        index = (index + 1) % slides.length;
+        document.getElementById('slider').style.transform = `translateX(${-index * 100}%)`;
+    }, 3000);
+
+    // Testimoni
+    document.getElementById('testimoni-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const nama = document.getElementById('nama').value;
+        const pesan = document.getElementById('pesan').value;
+        const div = document.createElement('p');
+        div.innerHTML = `<strong>${nama}:</strong> ${pesan}`;
+        document.getElementById('testimoni-list').appendChild(div);
+        this.reset();
+    });
+</script>
+
+</body>
+</html>
